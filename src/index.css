@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Styles ─────────────────────────────────────── */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #FDF6EC;
+    color: #1A1A1A;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C8840A33;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C8840A66;
+  }
+}
+
+/* ── Component Utilities ─────────────────────────────── */
+@layer components {
+  /* Eyebrow label — small tracked-out caps */
+  .eyebrow {
+    @apply text-[10px] font-sans font-semibold uppercase tracking-widest-plus text-muted;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-2xl shadow-card transition-shadow duration-300;
+  }
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+
+  /* Pill badge */
+  .pill {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-sans font-medium;
+  }
+  .pill-gold {
+    @apply bg-gold-100 text-gold-700;
+  }
+  .pill-green {
+    @apply bg-forest-100 text-forest-700;
+  }
+  .pill-gray {
+    @apply bg-gray-100 text-gray-500;
+  }
+
+  /* Pill button */
+  .btn-pill {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-sans font-semibold
+           transition-all duration-200 cursor-pointer;
+  }
+  .btn-pill:active {
+    @apply scale-95;
+  }
+  .btn-forest {
+    @apply bg-forest text-white hover:bg-forest-dark;
+  }
+  .btn-gold {
+    @apply bg-gold-100 text-gold-700 hover:bg-gold-200;
+  }
+  .btn-outline {
+    @apply border border-gray-200 text-charcoal-light hover:border-gold hover:text-gold;
+  }
+
+  /* Meal accent bars */
+  .accent-breakfast {
+    @apply bg-amber-400;
+  }
+  .accent-lunch {
+    @apply bg-forest;
+  }
+  .accent-dinner {
+    @apply bg-indigo-400;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white
+           font-sans text-sm text-charcoal placeholder:text-muted-light
+           focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold
+           transition-all duration-200;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded-xl;
+  }
+
+  /* Page container */
+  .page-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  /* Tracked caps label */
+  .tracked-caps {
+    @apply text-[10px] font-sans font-bold uppercase tracking-widest-plus text-muted;
+  }
+}
+
+/* ── Custom Animation Delays ─────────────────────────── */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ── Progress bar animation ──────────────────────────── */
+@keyframes progressGrow {
+  from { width: 0%; }
+}
+.progress-animate {
+  animation: progressGrow 1s ease-out forwards;
+}
